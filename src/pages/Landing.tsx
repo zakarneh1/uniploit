@@ -205,9 +205,9 @@ export default function Landing() {
       <section className="py-20 bg-muted/30">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center mb-16">
-            <h2 className="text-3xl font-bold sm:text-4xl">Loved by students worldwide</h2>
+            <h2 className="text-3xl font-bold sm:text-4xl">Example student scenarios</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              See what students are saying about UniPilot
+              Illustrative personas and sample feedback for this portfolio prototype.
             </p>
           </div>
 
@@ -276,7 +276,7 @@ export default function Landing() {
               Ready to transform your academic journey?
             </h2>
             <p className="text-lg mb-8 text-white/90">
-              Join thousands of students who are already using UniPilot to achieve their goals.
+              Organize your courses, plan your study time, and follow your progress in one place.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/auth/signup">

@@ -268,24 +268,24 @@ export default function Signup() {
           </Link>
           <h1 className="text-4xl font-bold mb-4">Start your journey to academic success</h1>
           <p className="text-lg text-white/90 mb-8">
-            Join thousands of students using UniPilot to track their progress and achieve their goals.
+            Keep your courses, grades, and study plans together. Start with your own account or explore the sample dashboard.
           </p>
           <div className="grid grid-cols-2 gap-6">
             <div>
-              <div className="text-3xl font-bold mb-1">10K+</div>
-              <div className="text-white/80">Active Students</div>
+              <div className="text-3xl font-bold mb-1">GPA</div>
+              <div className="text-white/80">Progress tracking</div>
             </div>
             <div>
-              <div className="text-3xl font-bold mb-1">4.9/5</div>
-              <div className="text-white/80">User Rating</div>
+              <div className="text-3xl font-bold mb-1">Plan</div>
+              <div className="text-white/80">Study sessions</div>
             </div>
             <div>
-              <div className="text-3xl font-bold mb-1">50K+</div>
-              <div className="text-white/80">Courses Tracked</div>
+              <div className="text-3xl font-bold mb-1">Track</div>
+              <div className="text-white/80">Courses and grades</div>
             </div>
             <div>
-              <div className="text-3xl font-bold mb-1">100%</div>
-              <div className="text-white/80">Free Forever</div>
+              <div className="text-3xl font-bold mb-1">Demo</div>
+              <div className="text-white/80">Try before signing up</div>
             </div>
           </div>
           <div className="mt-8 overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-2xl">
