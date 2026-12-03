@@ -1,5 +1,5 @@
 import pg from "pg";
-import { requireUser } from "../_auth.js";
+import { requireUser } from "./_auth.js";
 
 const { Pool } = pg;
 
@@ -23,7 +23,7 @@ export default async function handler(req, res) {
     }
   } catch (err) {
     console.error("Workspace API error:", err);
-    return res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: "Unable to complete the request. Please try again." });
   }
 }
 
@@ -68,18 +68,18 @@ async function getWorkspace(userId, res) {
       c.id, c.semester_id, c.code, c.name, c.credits, c.instructor,
       c.color, c.archived, c.final_letter_grade, c.final_grade_confirmed,
       COALESCE(
-        JSON_AGG(
-          JSON_BUILD_OBJECT(
+        JSONB_AGG(DISTINCT
+          JSONB_BUILD_OBJECT(
             'id', aw.id,
             'name', aw.name,
             'weight', aw.weight
           )
         ) FILTER (WHERE aw.id IS NOT NULL),
-        '[]'::json
+        '[]'::jsonb
       ) as weights,
       COALESCE(
-        JSON_AGG(
-          JSON_BUILD_OBJECT(
+        JSONB_AGG(DISTINCT
+          JSONB_BUILD_OBJECT(
             'id', g.id,
             'assessmentType', g.assessment_type,
             'name', g.name,
@@ -93,7 +93,7 @@ async function getWorkspace(userId, res) {
             'notes', g.notes
           )
         ) FILTER (WHERE g.id IS NOT NULL),
-        '[]'::json
+        '[]'::jsonb
       ) as grades
     FROM courses c
     LEFT JOIN assessment_weights aw ON c.id = aw.course_id

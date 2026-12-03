@@ -1,3 +1,4 @@
+import { verifyGoogle } from '../_google.js';
 import pg from "pg";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -15,10 +16,12 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { email, password, oauthProvider, oauthId, name, avatarUrl } = req.body;
+    if (!process.env.JWT_SECRET || !process.env.DATABASE_URL) return res.status(503).json({error:"Account service is temporarily unavailable."});
+    let { email, password, oauthProvider, oauthId, name, avatarUrl, credential } = req.body || {};
 
     // Handle Google OAuth login
-    if (oauthProvider === 'google' && oauthId) {
+    if (oauthProvider === 'google') {
+      ({email,oauthId,name,avatarUrl}=await verifyGoogle(credential));
       // Find existing user with Google OAuth
       let result = await pool.query(
         "SELECT * FROM users WHERE oauth_provider = $1 AND oauth_id = $2",
@@ -83,7 +86,7 @@ export default async function handler(req, res) {
     }
 
     // Handle regular email/password login
-    if (!email || !password) {
+    if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || typeof password !== "string" || password.length < 6 || Buffer.byteLength(password,"utf8") > 72) {
       return res.status(400).json({ error: "Missing email or password" });
     }
 
@@ -122,6 +125,6 @@ export default async function handler(req, res) {
 
   } catch (err) {
     console.error('Login error:', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.status || 503).json({ error: err.status ? err.message : "Sign-in service is temporarily unavailable. Please try again." });
   }
 }

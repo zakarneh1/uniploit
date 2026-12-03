@@ -44,15 +44,7 @@ export default function Signup() {
   });
 
   useEffect(() => {
-    // Initialize Google Auth
-    initializeGoogleAuth(handleGoogleSuccess);
-    
-    // Render Google button after initialization
-    const timer = setTimeout(() => {
-      renderGoogleButton('google-signup-button');
-    }, 1000); // Wait for script to load
-
-    return () => clearTimeout(timer);
+    return initializeGoogleAuth(handleGoogleSuccess, 'google-signup-button');
   }, []);
 
   const handleGoogleSuccess = async (response: GoogleAuthResponse) => {
@@ -62,10 +54,7 @@ export default function Signup() {
       // Try to login first (in case account already exists)
       try {
         const user = await api.auth.loginWithGoogle(
-          googleUser.email,
-          googleUser.sub,
-          googleUser.name,
-          googleUser.picture
+          response.credential
         );
         login(user);
         toast.success('Welcome back!');
@@ -74,10 +63,7 @@ export default function Signup() {
         // If login fails, create new account with Google OAuth
         try {
           const user = await api.auth.signupWithGoogle(
-            googleUser.email,
-            googleUser.sub,
-            googleUser.name,
-            googleUser.picture
+            response.credential
           );
           login(user);
           toast.success('Account created successfully!');

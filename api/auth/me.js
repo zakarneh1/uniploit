@@ -44,6 +44,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ user: userResponse });
   } catch (err) {
     console.error("Auth me error:", err);
-    return res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: "Unable to verify your session. Please try again." });
   }
 }

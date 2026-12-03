@@ -101,17 +101,14 @@ export const api = {
       return data.user;
     },
 
-    loginWithGoogle: async (email: string, oauthId: string, name: string, avatarUrl?: string): Promise<User> => {
+    loginWithGoogle: async (credential: string): Promise<User> => {
       const data = await requestJSON<{ token: string; user: User }>(
         "/api/auth/login",
         {
           method: "POST",
           json: {
-            email,
-            oauthProvider: 'google',
-            oauthId,
-            name,
-            avatarUrl
+            credential,
+            oauthProvider: 'google'
           },
         }
       );
@@ -137,17 +134,14 @@ export const api = {
       return data.user;
     },
 
-    signupWithGoogle: async (email: string, oauthId: string, name: string, avatarUrl?: string): Promise<User> => {
+    signupWithGoogle: async (credential: string): Promise<User> => {
       const data = await requestJSON<{ token: string; user: User }>(
         "/api/auth/signup",
         {
           method: "POST",
           json: {
-            email,
-            oauthProvider: 'google',
-            oauthId,
-            name,
-            avatarUrl
+            credential,
+            oauthProvider: 'google'
           },
         }
       );

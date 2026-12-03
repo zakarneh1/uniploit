@@ -19,10 +19,6 @@ export const useAuthStore = create<AuthState>()(
       login: (user) => {
         set({ user, isAuthenticated: true });
         
-        // Load or create workspace
-        const workspaceStore = useWorkspaceStore.getState();
-        workspaceStore.loadWorkspace(user.id);
-        
 
       },
       logout: () => {

@@ -1,5 +1,5 @@
 import pg from "pg";
-import { requireUser } from "../_auth.js";
+import { requireUser } from "./_auth.js";
 
 const { Pool } = pg;
 
@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     }
   } catch (err) {
     console.error("User API error:", err);
-    return res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: "Unable to complete the request. Please try again." });
   }
 }
 

@@ -35,15 +35,7 @@ export default function Login() {
   });
 
   useEffect(() => {
-    // Initialize Google Auth
-    initializeGoogleAuth(handleGoogleSuccess);
-    
-    // Render Google button after initialization
-    const timer = setTimeout(() => {
-      renderGoogleButton('google-signin-button');
-    }, 1000); // Wait for script to load
-
-    return () => clearTimeout(timer);
+    return initializeGoogleAuth(handleGoogleSuccess, 'google-signin-button');
   }, []);
 
   const handleGoogleSuccess = async (response: GoogleAuthResponse) => {
@@ -53,10 +45,7 @@ export default function Login() {
       // Try to login with Google OAuth
       try {
         const user = await api.auth.loginWithGoogle(
-          googleUser.email,
-          googleUser.sub,
-          googleUser.name,
-          googleUser.picture
+          response.credential
         );
         login(user);
         toast.success('Welcome back!');
@@ -65,10 +54,7 @@ export default function Login() {
         // If login fails, try to create new account with Google OAuth
         try {
           const user = await api.auth.signupWithGoogle(
-            googleUser.email,
-            googleUser.sub,
-            googleUser.name,
-            googleUser.picture
+            response.credential
           );
           login(user);
           toast.success('Account created successfully!');
@@ -92,7 +78,7 @@ export default function Login() {
       toast.success('Welcome back!');
       navigate('/app');
     } catch (error) {
-      toast.error('Invalid credentials. Please try again.');
+      toast.error(error instanceof Error ? error.message : 'Unable to sign in. Please try again.');
     } finally {
       setIsLoading(false);
     }

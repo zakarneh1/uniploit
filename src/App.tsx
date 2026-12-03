@@ -25,7 +25,7 @@ import NotFound from '@/pages/NotFound';
 const queryClient = new QueryClient();
 
 function AppRoutes() {
-  const { isAuthenticated, user, login } = useAuthStore();
+  const { isAuthenticated, user, login, logout } = useAuthStore();
   const { setPreviewMode, theme } = useUIStore();
   const [isLoading, setIsLoading] = useState(true);
 
@@ -43,20 +43,20 @@ function AppRoutes() {
   useEffect(() => {
     const checkAuth = async () => {
       // If we have a stored user but no authentication, try to verify the token
-      if (user && !isAuthenticated) {
+      if (localStorage.getItem("unipilot-token")) {
         try {
           const verifiedUser = await api.auth.me();
           login(verifiedUser);
         } catch (error) {
           // Token is invalid, user needs to login again
-          console.log('Token expired or invalid, user needs to login again');
+          logout();
         }
       }
       setIsLoading(false);
     };
 
     checkAuth();
-  }, [user, isAuthenticated, login]);
+  }, []);
 
   // Apply theme on mount
   useEffect(() => {

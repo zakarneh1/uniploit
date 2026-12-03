@@ -1,5 +1,5 @@
 import pg from "pg";
-import { requireUser } from "../_auth.js";
+import { requireUser } from "./_auth.js";
 
 const { Pool } = pg;
 
@@ -18,6 +18,8 @@ export default async function handler(req, res) {
 
   try {
     if (id) {
+      const owned = await pool.query("SELECT id FROM semesters WHERE id = $1 AND user_id = $2", [String(id).split('/')[0], user.userId]);
+      if (!owned.rows.length) return res.status(404).json({error:'Record not found'});
       // Individual semester operations
       switch (req.method) {
         case "GET":
@@ -42,7 +44,7 @@ export default async function handler(req, res) {
     }
   } catch (err) {
     console.error("Semesters API error:", err);
-    return res.status(500).json({ error: err.message });
+    return res.status(500).json({ error: "Unable to complete the request. Please try again." });
   }
 }
 

@@ -1,1 +1,32 @@
-{"rewrites":[{"source":"/app","destination":"/index.html"},{"source":"/app/:path*","destination":"/index.html"},{"source":"/auth/:path*","destination":"/index.html"}]}
+{
+  "rewrites": [
+    {
+      "source": "/api/courses/:id*",
+      "destination": "/api/courses?id=:id*"
+    },
+    {
+      "source": "/api/grades/:id*",
+      "destination": "/api/grades?id=:id*"
+    },
+    {
+      "source": "/api/sessions/:id*",
+      "destination": "/api/sessions?id=:id*"
+    },
+    {
+      "source": "/api/semesters/:id*",
+      "destination": "/api/semesters?id=:id*"
+    },
+    {
+      "source": "/app",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

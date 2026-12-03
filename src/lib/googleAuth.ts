@@ -18,26 +18,14 @@ export interface GoogleUserInfo {
 /**
  * Initialize Google Sign-In
  */
-export function initializeGoogleAuth(onSuccess: (response: GoogleAuthResponse) => void) {
-  if (!GOOGLE_CLIENT_ID) {
-    console.warn('Google Client ID not configured. Set VITE_GOOGLE_CLIENT_ID in .env');
-    return;
-  }
-
-  // Load Google Identity Services script
-  const script = document.createElement('script');
-  script.src = 'https://accounts.google.com/gsi/client';
-  script.async = true;
-  script.defer = true;
-  script.onload = () => {
-    if (window.google) {
-      window.google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: onSuccess,
-      });
-    }
-  };
-  document.head.appendChild(script);
+export function initializeGoogleAuth(onSuccess: (response: GoogleAuthResponse) => void, elementId: string) {
+ if (!GOOGLE_CLIENT_ID) return () => {};
+ let active=true;
+ const ready=()=>{if(active && window.google){window.google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onSuccess});renderGoogleButton(elementId);}};
+ let script=document.querySelector<HTMLScriptElement>('script[src="https://accounts.google.com/gsi/client"]');
+ if(window.google) ready();
+ else {if(!script){script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;document.head.appendChild(script);}script.addEventListener('load',ready);}
+ return ()=>{active=false;script?.removeEventListener('load',ready);};
 }
 
 /**
@@ -49,7 +37,7 @@ export function renderGoogleButton(elementId: string) {
     return;
   }
 
-  if (window.google && window.google.accounts) {
+  if (window.google && window.google.accounts && document.getElementById(elementId)) {
     window.google.accounts.id.renderButton(
       document.getElementById(elementId)!,
       {
