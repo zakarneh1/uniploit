@@ -54,18 +54,18 @@ async function getCourses(userId, query, res) {
       c.id, c.semester_id, c.code, c.name, c.credits, c.instructor,
       c.color, c.archived, c.final_letter_grade, c.final_grade_confirmed,
       COALESCE(
-        JSON_AGG(
-          JSON_BUILD_OBJECT(
+        JSONB_AGG(DISTINCT 
+          JSONB_BUILD_OBJECT(
             'id', aw.id,
             'name', aw.name,
             'weight', aw.weight
           )
         ) FILTER (WHERE aw.id IS NOT NULL),
-        '[]'::json
+        '[]'::jsonb
       ) as weights,
       COALESCE(
-        JSON_AGG(
-          JSON_BUILD_OBJECT(
+        JSONB_AGG(DISTINCT 
+          JSONB_BUILD_OBJECT(
             'id', g.id,
             'assessmentType', g.assessment_type,
             'name', g.name,
@@ -79,7 +79,7 @@ async function getCourses(userId, query, res) {
             'notes', g.notes
           )
         ) FILTER (WHERE g.id IS NOT NULL),
-        '[]'::json
+        '[]'::jsonb
       ) as grades
     FROM courses c
     LEFT JOIN assessment_weights aw ON c.id = aw.course_id
@@ -160,13 +160,9 @@ async function createCourse(userId, data, res) {
 
     // Insert assessment weights
     if (weights.length > 0) {
-      const weightValues = weights.map(weight =>
-        `(${course.id}, '${weight.name}', ${weight.weight})`
-      ).join(', ');
-
-      await client.query(
-        `INSERT INTO assessment_weights (course_id, name, weight) VALUES ${weightValues}`
-      );
+      for (const weight of weights) {
+        await client.query('INSERT INTO assessment_weights (course_id, name, weight) VALUES ($1, $2, $3)', [course.id, weight.name, weight.weight]);
+      }
     }
 
     await client.query('COMMIT');
@@ -200,18 +196,18 @@ async function getCourse(id, res) {
       c.id, c.semester_id, c.code, c.name, c.credits, c.instructor,
       c.color, c.archived, c.final_letter_grade, c.final_grade_confirmed,
       COALESCE(
-        JSON_AGG(
-          JSON_BUILD_OBJECT(
+        JSONB_AGG(DISTINCT 
+          JSONB_BUILD_OBJECT(
             'id', aw.id,
             'name', aw.name,
             'weight', aw.weight
           )
         ) FILTER (WHERE aw.id IS NOT NULL),
-        '[]'::json
+        '[]'::jsonb
       ) as weights,
       COALESCE(
-        JSON_AGG(
-          JSON_BUILD_OBJECT(
+        JSONB_AGG(DISTINCT 
+          JSONB_BUILD_OBJECT(
             'id', g.id,
             'assessmentType', g.assessment_type,
             'name', g.name,
@@ -225,7 +221,7 @@ async function getCourse(id, res) {
             'notes', g.notes
           )
         ) FILTER (WHERE g.id IS NOT NULL),
-        '[]'::json
+        '[]'::jsonb
       ) as grades
     FROM courses c
     LEFT JOIN assessment_weights aw ON c.id = aw.course_id
@@ -300,14 +296,9 @@ async function updateCourse(id, data, res) {
 
       // Insert new weights
       if (weights.length > 0) {
-        const weightValues = weights.map(weight =>
-          `($1, '${weight.name}', ${weight.weight})`
-        ).join(', ');
-
-        await client.query(
-          `INSERT INTO assessment_weights (course_id, name, weight) VALUES ${weightValues}`,
-          [id]
-        );
+        for (const weight of weights) {
+          await client.query('INSERT INTO assessment_weights (course_id, name, weight) VALUES ($1, $2, $3)', [id, weight.name, weight.weight]);
+        }
       }
     }
 
@@ -319,18 +310,18 @@ async function updateCourse(id, data, res) {
         c.id, c.semester_id, c.code, c.name, c.credits, c.instructor,
         c.color, c.archived, c.final_letter_grade, c.final_grade_confirmed,
         COALESCE(
-          JSON_AGG(
-            JSON_BUILD_OBJECT(
+          JSONB_AGG(DISTINCT 
+            JSONB_BUILD_OBJECT(
               'id', aw.id,
               'name', aw.name,
               'weight', aw.weight
             )
           ) FILTER (WHERE aw.id IS NOT NULL),
-          '[]'::json
+          '[]'::jsonb
         ) as weights,
         COALESCE(
-          JSON_AGG(
-            JSON_BUILD_OBJECT(
+          JSONB_AGG(DISTINCT 
+            JSONB_BUILD_OBJECT(
               'id', g.id,
               'assessmentType', g.assessment_type,
               'name', g.name,
@@ -344,7 +335,7 @@ async function updateCourse(id, data, res) {
               'notes', g.notes
             )
           ) FILTER (WHERE g.id IS NOT NULL),
-          '[]'::json
+          '[]'::jsonb
         ) as grades
       FROM courses c
       LEFT JOIN assessment_weights aw ON c.id = aw.course_id
