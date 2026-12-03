@@ -122,10 +122,12 @@ export default function Dashboard() {
 
   const streak = calculateStreak();
 
-  // GPA trend data (simulated for demo)
-  const gpaData = Array.from({ length: 6 }, (_, i) => ({
-    month: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'][i],
-    gpa: Math.max(2.0, predictedGPA.gpa - (5 - i) * 0.1),
+  // Reconstruct the current semester from recorded assessment dates.
+  const semesterCourses = courses.filter(c => c.semesterId === currentSemester?.id);
+  const dates = [...new Set(semesterCourses.flatMap(c => c.grades.map(g => new Date(g.date).getTime())))].filter(Number.isFinite).sort((a,b) => a-b);
+  const gpaData = dates.map(date => ({
+    month: new Date(date).toLocaleDateString(undefined, {month:'short', day:'numeric'}),
+    gpa: calculatePredictedGPA(semesterCourses.map(c => ({...c, finalGradeConfirmed:false, grades:c.grades.filter(g => new Date(g.date).getTime() <= date)})), currentSemester?.id || '', gpaScale, c => calculateCourseAverage(c,gpaScale)).gpa,
   }));
 
   if (courses.length === 0) {
@@ -303,11 +305,11 @@ export default function Dashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BarChart3 className="h-5 w-5 text-primary" />
-              GPA Trend
+              GPA from recorded grades
             </CardTitle>
           </CardHeader>
           <CardContent>
-            {predictedGPA.gpa > 0 ? (
+            {gpaData.length > 0 ? (
               <ResponsiveContainer width="100%" height={200}>
                 <LineChart data={gpaData}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
