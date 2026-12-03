@@ -59,7 +59,7 @@ async function createGrade(userId, data, res) {
     notes
   } = data;
 
-  if (!courseId || !assessmentType || !name || !entryType || !percent || !weight || !date) {
+  if (!courseId || !assessmentType || !name || !entryType || percent == null || weight == null || !date) {
     return res.status(400).json({ error: "Missing required fields" });
   }
 
@@ -87,8 +87,8 @@ async function createGrade(userId, data, res) {
     assessmentType: row.assessment_type,
     name: row.name,
     entryType: row.entry_type,
-    score: row.score ? parseFloat(row.score) : undefined,
-    maxScore: row.max_score ? parseFloat(row.max_score) : undefined,
+    score: row.score != null ? parseFloat(row.score) : undefined,
+    maxScore: row.max_score != null ? parseFloat(row.max_score) : undefined,
     letterGrade: row.letter_grade,
     percent: parseFloat(row.percent),
     weight: parseFloat(row.weight),
@@ -154,8 +154,8 @@ async function updateGrade(id, data, res) {
     assessmentType: row.assessment_type,
     name: row.name,
     entryType: row.entry_type,
-    score: row.score ? parseFloat(row.score) : undefined,
-    maxScore: row.max_score ? parseFloat(row.max_score) : undefined,
+    score: row.score != null ? parseFloat(row.score) : undefined,
+    maxScore: row.max_score != null ? parseFloat(row.max_score) : undefined,
     letterGrade: row.letter_grade,
     percent: parseFloat(row.percent),
     weight: parseFloat(row.weight),
@@ -175,3 +175,4 @@ async function deleteGrade(id, res) {
 
   return res.status(204).end();
 }
+
