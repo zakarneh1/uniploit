@@ -23,14 +23,12 @@ export const useAuthStore = create<AuthState>()(
         const workspaceStore = useWorkspaceStore.getState();
         workspaceStore.loadWorkspace(user.id);
         
-        const workspace = workspaceStore.getCurrentWorkspace();
-        if (!workspace) {
-          workspaceStore.createWorkspace(user);
-        }
+
       },
       logout: () => {
         set({ user: null, isAuthenticated: false });
-        useWorkspaceStore.getState().loadWorkspace('');
+        useWorkspaceStore.getState().resetWorkspace();
+        localStorage.removeItem('unipilot-token');
       },
       updateUser: (updates) => {
         const currentUser = get().user;

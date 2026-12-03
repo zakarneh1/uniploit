@@ -1,4 +1,4 @@
-import { Course, Grade, StudySession, User } from "@/types";
+import { Course, Grade, StudySession, User, Semester } from "@/types";
 import { mockCourses, mockSessions } from "@/data/mockData";
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -32,7 +32,7 @@ const clearToken = () => {
  *  HTTP helpers
  *  ========================= */
 // For local development, point to deployed backend. For production, keep empty.
-const API_BASE = "https://uniploit.ahmadsalama.com";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
 
 type JsonValue = any;
 
@@ -57,6 +57,7 @@ async function requestJSON<T = JsonValue>(
 
   const res = await fetch(`${API_BASE}${path}`, {
     ...rest,
+    signal: rest.signal || AbortSignal.timeout(15000),
     headers: h,
     body: json !== undefined ? JSON.stringify(json) : rest.body,
   });

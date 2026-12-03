@@ -1,4 +1,7 @@
+export type Theme = "light" | "dark" | "system";
+export type ViewMode = "table" | "grid";
 export interface User {
+  avatar?: string;
   id: string;
   email: string;
   name: string;

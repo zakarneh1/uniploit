@@ -24,7 +24,7 @@ export function Sidebar() {
   const location = useLocation();
 
   return (
-    <div className="fixed left-0 top-0 z-50 flex h-full w-64 flex-col border-r bg-card shadow-sm">
+    <div className="unipilot-sidebar fixed left-0 top-12 z-30 flex h-[calc(100dvh-48px)] w-64 flex-col border-r bg-card shadow-sm">
       <div className="flex h-16 items-center border-b px-6 bg-gradient-to-r from-primary/5 to-purple-500/5">
         <Link to="/app" className="flex items-center gap-2 group">
           <div className="relative">

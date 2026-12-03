@@ -135,7 +135,7 @@ export function generateTranscript(
   courses: Course[],
   gpaScale: 4.0 | 4.3
 ): TranscriptSemester[] {
-  return semesters
+  return [...semesters]
     .sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime())
     .map((semester) => {
       const semesterCourses = courses.filter((c) => c.semesterId === semester.id);

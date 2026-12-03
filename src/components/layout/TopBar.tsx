@@ -37,7 +37,7 @@ export function TopBar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-6">
+    <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-3 sm:px-6">
       {/* Search */}
       <div className="flex flex-1 items-center gap-4">
         {previewMode && (
@@ -46,17 +46,7 @@ export function TopBar() {
             Preview Mode
           </Badge>
         )}
-        <div className="relative w-full max-w-md">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Search or press / for commands..."
-            className="pl-10 pr-10"
-            disabled={previewMode}
-          />
-          <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 hidden h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex">
-            <Command className="h-3 w-3" />K
-          </kbd>
-        </div>
+        <Link to="/app/courses" className="hidden sm:inline-flex text-sm text-muted-foreground hover:text-foreground">Browse courses →</Link>
       </div>
 
       {/* Actions */}
@@ -74,7 +64,7 @@ export function TopBar() {
           </div>
         )}
 
-        <Button variant="ghost" size="icon" onClick={toggleTheme}>
+        <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Change color theme">
           {getThemeIcon()}
         </Button>
 

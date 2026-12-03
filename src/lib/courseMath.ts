@@ -87,7 +87,7 @@ export function calculateCourseAverage(course: Course, gpaScale: 4.0 | 4.3): num
 
   if (coveredWeight === 0) return null;
 
-  return totalWeightedScore;
+  return totalWeightedScore / (coveredWeight / 100);
 }
 
 export interface RequiredScore {
@@ -123,10 +123,11 @@ export function calculateRequiredScore(
     };
   }
 
-  const neededPoints = targetPercent - currentAverage;
+  const earnedPoints = currentAverage * coverage.covered / 100;
+  const neededPoints = targetPercent - earnedPoints;
   const requiredPercent = (neededPoints / remainingWeight) * 100;
 
-  const achievable = requiredPercent >= 0 && requiredPercent <= 100;
+  const achievable = requiredPercent <= 100;
 
   let message = '';
   if (requiredPercent < 0) {
@@ -175,7 +176,7 @@ export function generateCourseInsights(course: Course, gpaScale: 4.0 | 4.3): str
     }
 
     // Check for declining trend
-    const recentGrades = course.grades
+    const recentGrades = [...course.grades]
       .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       .slice(0, 3);
 

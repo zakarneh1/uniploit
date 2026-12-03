@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useAuthStore } from '@/store/authStore';
 import { useUIStore } from '@/store/uiStore';
 import { useEffect, useState } from 'react';
+import { useWorkspaceStore } from '@/store/workspaceStore';
+import { mockUser, mockCourses, mockSessions } from '@/data/mockData';
 import { api } from '@/lib/api';
 import { AppShell } from '@/components/layout/AppShell';
 import Landing from '@/pages/Landing';
@@ -29,6 +31,12 @@ function AppRoutes() {
 
   useEffect(() => {
     setPreviewMode(!isAuthenticated);
+    if (isAuthenticated && user) {
+      useWorkspaceStore.getState().resetWorkspace();
+      void useWorkspaceStore.getState().loadWorkspace(user.id);
+    } else {
+      useWorkspaceStore.setState({user: mockUser, semesters: [{id:'sample-semester', name:'Sample semester', startDate:new Date('2024-09-01'), endDate:new Date('2024-12-31'), isCurrent:true}], courses: mockCourses.map(c=>({...c,semesterId:'sample-semester',archived:false,finalGradeConfirmed:false,grades:c.grades.map(g=>({...g,entryType:'numeric' as const,percent:(g.score ?? 0)/(g.maxScore || 100)*100}))})),sessions:mockSessions.map((s,i)=>({...s,date:new Date(Date.now()-i*86400000)})),error:null});
+    }
   }, [isAuthenticated, setPreviewMode]);
 
   // Check authentication on app load
@@ -99,7 +107,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <BrowserRouter>
-          <AppRoutes />
+          <div className="portfolio-return"><a href="https://www.ahmadsalama.com/projects">← Back to projects</a><span>UniPilot · Academic planning</span></div><AppRoutes />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

@@ -101,9 +101,9 @@ export default function Landing() {
               All in one place, completely free.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center">
-              <Link to="/auth/login">
+              <Link to="/app">
                 <Button size="lg" className="w-full sm:w-auto">
-                  Sign In to Use UniPilot
+                  Explore sample dashboard
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>

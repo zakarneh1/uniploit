@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { calculateCourseAverage, calculateRequiredScore, generateCourseInsights } from './courseMath';
+const course:any={id:'test',weights:[{name:'Midterm',weight:40},{name:'Final',weight:60}],grades:[{assessmentType:'Midterm',percent:80,date:new Date()}]};
+assert.equal(calculateCourseAverage(course,4),80,'Ungraded assessments must not count as zero');
+assert.equal(calculateRequiredScore(course,86,4)?.requiredPercent,90);
+assert.equal(calculateRequiredScore(course,30,4)?.achievable,true);
+assert.equal(calculateCourseAverage({...course,grades:[]},4),null);
+assert.equal(calculateRequiredScore({...course,grades:[...course.grades,{assessmentType:'Final',percent:90,date:new Date()}]},86,4)?.achievable,true);
+const before=JSON.stringify(course.grades); generateCourseInsights(course,4); assert.equal(JSON.stringify(course.grades),before);
+console.log('6 grading regression checks passed');

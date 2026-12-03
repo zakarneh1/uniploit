@@ -137,6 +137,7 @@ export default function Signup() {
               <CardDescription>Get started with UniPilot - completely free</CardDescription>
             </CardHeader>
             <CardContent>
+              <Link to="/app" className="block text-center rounded-lg border border-primary/30 bg-primary/5 p-3 mb-5 text-primary font-medium">Explore sample dashboard</Link>
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Full Name</Label>
@@ -244,7 +245,7 @@ export default function Signup() {
                   Create Account
                 </Button>
 
-                <div className="relative">
+                {import.meta.env.VITE_GOOGLE_CLIENT_ID && (<>                <div className="relative">
                   <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t" />
                   </div>
@@ -255,7 +256,7 @@ export default function Signup() {
                   </div>
                 </div>
 
-                <div id="google-signup-button" className="w-full" />
+                <div id="google-signup-button" className="w-full" /></>)}
               </form>
 
               <p className="mt-4 text-center text-sm text-muted-foreground">

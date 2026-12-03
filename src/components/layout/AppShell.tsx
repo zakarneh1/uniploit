@@ -4,11 +4,11 @@ import { TopBar } from './TopBar';
 
 export function AppShell() {
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="unipilot-shell flex h-[calc(100dvh-48px)] overflow-hidden bg-background">
       <Sidebar />
-      <div className="flex flex-1 flex-col overflow-hidden ml-64">
+      <div className="flex flex-1 flex-col overflow-hidden ml-0 md:ml-64">
         <TopBar />
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           <Outlet />
         </main>
       </div>
